@@ -17,6 +17,22 @@
 /* ---------------- VIDEOS ---------------- */
 /* platform: "youtube" | "tiktok" | "instagram"                         */
 const DEFAULT_VIDEOS = [
+{
+     title: "NO DEBIMOS disfrazarnos para ver backrooms",
+    description: "Fuimos a ver backrooms y esto paso.",
+    url: "https://www.youtube.com/watch?v=42wRBIyFpC0",
+    thumb: "https://img.youtube.com/vi/42wRBIyFpC0/hqdefault.jpg",
+    featured: true
+  },
+   
+{
+     title: "YouTube NO debería mostrarme estos videos",
+    description: "El algoritmo y sus cosas",
+    url: "https://www.youtube.com/watch?v=7tkBLecB3GY",
+    thumb: "https://img.youtube.com/vi/7tkBLecB3GY/hqdefault.jpg",
+    featured: true
+  },
+   
   {
      title: "No Debí Quedarme a Dormir Aquí...",
     description: "Based on true facts.",
