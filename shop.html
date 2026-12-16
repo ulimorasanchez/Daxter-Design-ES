@@ -59,29 +59,29 @@
 
 <footer class="site-footer" id="footer"></footer>
 
-<script src="js/shared.js"></script>
-<script src="js/data.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/content.js"></script>
 <script src="js/main.js"></script>
 <script src="js/footer.js"></script>
 
 <script>
-  const stickerGrid = document.getElementById("stickerGrid");
+  window.contentReady.then(() => {
+    const stickerGrid = document.getElementById("stickerGrid");
 
-  window.DEFAULT_STICKERS.forEach(s => {
-    stickerGrid.innerHTML += `
-      <div class="sticker-card shop-card">
-        <div class="sticker-thumb">
-          <img src="${s.img}" alt="${s.name}">
+    window.DEFAULT_STICKERS.forEach(s => {
+      stickerGrid.innerHTML += `
+        <div class="sticker-card shop-card">
+          <div class="sticker-thumb">
+            <img src="${esc(s.img)}" alt="${esc(s.name)}">
+          </div>
+          <h3>${esc(s.name)}</h3>
+          <div class="row">
+            <a href="${esc(s.etsy)}" target="_blank" class="btn btn-sm btn-primary">
+              View on Etsy
+            </a>
+          </div>
         </div>
-        <h3>${s.name}</h3>
-        <div class="row">
-          <a href="${s.etsy}" target="_blank" class="btn btn-sm btn-primary">
-            View on Etsy
-          </a>
-        </div>
-      </div>
-    `;
+      `;
+    });
   });
 </script>
 

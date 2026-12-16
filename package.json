@@ -1,0 +1,16 @@
+{
+  "name": "daxter-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daxter Design website with TinaCMS editing",
+  "scripts": {
+    "dev": "tinacms dev -c \"npx --yes serve . -l 3000\"",
+    "build": "tinacms build && node scripts/build.js"
+  },
+  "devDependencies": {
+    "@tinacms/cli": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tinacms": "latest"
+  }
+}

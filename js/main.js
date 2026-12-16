@@ -281,7 +281,8 @@ function detectBrowserLanguage() {
 let currentLang = detectBrowserLanguage();
 
 function applyLanguage(lang) {
-  const t = window.LANG[lang];
+  const t = window.LANG && window.LANG[lang];
+  if (!t) return;
 
   // NAV
   if (document.getElementById("navHome")) {
@@ -368,5 +369,5 @@ document.getElementById("langToggle")?.addEventListener("click", () => {
   applyLanguage(currentLang);
 });
 
-// Apply language on page load
-applyLanguage(currentLang);
+// Apply language on page load (after the content files have loaded)
+(window.contentReady || Promise.resolve()).then(() => applyLanguage(currentLang));

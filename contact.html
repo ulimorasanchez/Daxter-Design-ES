@@ -48,7 +48,7 @@
   <section>
     <div class="container">
       <div class="form-card">
-        <form action="https://formsubmit.co/info@daxterdesigns.com" method="POST">
+        <form id="contactForm" action="https://formsubmit.co/info@daxterdesigns.com" method="POST">
           <input type="hidden" name="_captcha" value="false">
 
           <label id="contactNameLabel" for="name">Name</label>
@@ -72,10 +72,18 @@
 
 <footer class="site-footer" id="footer"></footer>
 
-<script src="js/shared.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/content.js"></script>
 <script src="js/main.js"></script>
 <script src="js/footer.js"></script>
+
+<script>
+  window.contentReady.then(() => {
+    const email = window.SITE && window.SITE.contactEmail;
+    if (email) {
+      document.getElementById("contactForm").action = "https://formsubmit.co/" + email;
+    }
+  });
+</script>
 
 </body>
 </html>

@@ -49,9 +49,9 @@
   <section>
     <div class="container">
       <div class="form-card text-center">
-        <h2>Ko‑fi Donations</h2>
-        <p>Every donation helps Daxter continue creating art, animations, and new sticker designs.</p>
-        <a href="https://ko-fi.com/daxterstudio" target="_blank" class="btn btn-primary">
+        <h2 id="kofiHeading">Ko‑fi Donations</h2>
+        <p id="kofiText">Every donation helps Daxter continue creating art, animations, and new sticker designs.</p>
+        <a id="kofiButton" href="https://ko-fi.com/daxterstudio" target="_blank" class="btn btn-primary">
           Support on Ko‑fi
         </a>
       </div>
@@ -62,16 +62,16 @@
   <section>
     <div class="container">
       <h2 id="supportChecklist">Support Checklist</h2>
-      <p>Daxter Design is powered by creativity — animations, stickers, characters, and community-driven projects. Your support helps fund:</p>
+      <p id="fundsIntro">Daxter Design is powered by creativity — animations, stickers, characters, and community-driven projects. Your support helps fund:</p>
 
-      <ul class="checklist">
+      <ul class="checklist" id="fundsList">
         <li>New sticker designs</li>
         <li>Animation tools and software</li>
         <li>Studio upgrades</li>
         <li>Time to create more content</li>
       </ul>
 
-      <p>Even small donations make a huge difference and help keep the brand growing.</p>
+      <p id="fundsClosing">Even small donations make a huge difference and help keep the brand growing.</p>
     </div>
   </section>
 
@@ -79,10 +79,28 @@
 
 <footer class="site-footer" id="footer"></footer>
 
-<script src="js/shared.js"></script>
-<script src="js/footer.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/content.js"></script>
 <script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+
+<script>
+  window.contentReady.then(() => {
+    const s = (window.SITE && window.SITE.support) || {};
+    const setText = (id, value) => { if (value) document.getElementById(id).textContent = value; };
+
+    setText("kofiHeading", s.kofiHeading);
+    setText("kofiText", s.kofiText);
+    setText("kofiButton", s.kofiButton);
+    if (s.kofiUrl) document.getElementById("kofiButton").href = s.kofiUrl;
+    setText("fundsIntro", s.fundsIntro);
+    setText("fundsClosing", s.fundsClosing);
+
+    if (Array.isArray(s.fundsList) && s.fundsList.length) {
+      document.getElementById("fundsList").innerHTML =
+        s.fundsList.map(item => `<li>${esc(item)}</li>`).join("");
+    }
+  });
+</script>
 
 </body>
 </html>

@@ -1,0 +1,43 @@
+{
+  "contactEmail": "info@daxterdesigns.com",
+  "footer": {
+    "socials": [
+      {
+        "platform": "tiktok",
+        "label": "@daxterstudio",
+        "url": "https://www.tiktok.com/@daxterstudio"
+      },
+      {
+        "platform": "youtube",
+        "label": "@DaxterAStudio",
+        "url": "https://www.youtube.com/@DaxterAStudio"
+      },
+      {
+        "platform": "instagram",
+        "label": "@daxterstudio",
+        "url": "https://www.instagram.com/daxterstudio/"
+      },
+      {
+        "platform": "etsy",
+        "label": "DaxterDesigns",
+        "url": "https://www.etsy.com/shop/DaxterDesigns"
+      }
+    ],
+    "copyright": "© 2026 Daxter Design",
+    "tagline": "Made with love, you know"
+  },
+  "support": {
+    "kofiHeading": "Ko‑fi Donations",
+    "kofiText": "Every donation helps Daxter continue creating art, animations, and new sticker designs.",
+    "kofiButton": "Support on Ko‑fi",
+    "kofiUrl": "https://ko-fi.com/daxterstudio",
+    "fundsIntro": "Daxter Design is powered by creativity — animations, stickers, characters, and community-driven projects. Your support helps fund:",
+    "fundsList": [
+      "New sticker designs",
+      "Animation tools and software",
+      "Studio upgrades",
+      "Time to create more content"
+    ],
+    "fundsClosing": "Even small donations make a huge difference and help keep the brand growing."
+  }
+}

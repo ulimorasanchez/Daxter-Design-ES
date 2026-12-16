@@ -1,4 +1,23 @@
-document.getElementById("footer").innerHTML = `
+/* Footer — links, handles and text come from content/site.json (editable in /admin) */
+const SOCIAL_ICONS = {
+  tiktok: "img/tiktok.svg",
+  youtube: "img/youtube.svg",
+  instagram: "img/instagram.svg",
+  etsy: "img/etsy.svg"
+};
+
+window.contentReady.then(() => {
+  const footer = (window.SITE && window.SITE.footer) || {};
+  const socials = footer.socials || [];
+
+  const links = socials.map(s => `
+      <a href="${esc(s.url)}" target="_blank" class="social-link">
+        <img src="${esc(SOCIAL_ICONS[s.platform] || "")}" alt="${esc(s.platform)}">
+        <span>${esc(s.label)}</span>
+      </a>
+  `).join("");
+
+  document.getElementById("footer").innerHTML = `
   <div class="container footer-grid">
 
     <div class="footer-brand">
@@ -7,33 +26,14 @@ document.getElementById("footer").innerHTML = `
     </div>
 
     <div class="footer-social">
-
-      <a href="https://www.tiktok.com/@daxterstudio" target="_blank" class="social-link">
-        <img src="img/tiktok.svg" alt="TikTok">
-        <span>@daxterstudio</span>
-      </a>
-
-      <a href="https://www.youtube.com/@DaxterAStudio" target="_blank" class="social-link">
-        <img src="img/youtube.svg" alt="YouTube">
-        <span>@DaxterAStudio</span>
-      </a>
-
-      <a href="https://www.instagram.com/daxterstudio/" target="_blank" class="social-link">
-        <img src="img/instagram.svg" alt="Instagram">
-        <span>@daxterstudio</span>
-      </a>
-
-      <a href="https://www.etsy.com/shop/DaxterDesigns" target="_blank" class="social-link">
-        <img src="img/etsy.svg" alt="Etsy">
-        <span>DaxterDesigns</span>
-      </a>
-
+${links}
     </div>
 
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 Daxter Design</span>
-    <span>Made with love, you know</span>
+    <span>${esc(footer.copyright || "")}</span>
+    <span>${esc(footer.tagline || "")}</span>
   </div>
 `;
+});

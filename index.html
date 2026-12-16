@@ -93,36 +93,38 @@
 <footer class="site-footer" id="footer"></footer>
 
 <!-- SCRIPTS -->
-<script src="js/shared.js"></script>
-<script src="js/data.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/content.js"></script>
 <script src="js/main.js"></script>
 <script src="js/footer.js"></script>
 
 <!-- Featured Video Loader -->
 <script>
-  const featured = window.DEFAULT_VIDEOS.filter(v => v.featured);
-  const featuredVideo = document.getElementById("featuredVideo");
+  window.contentReady.then(() => {
+    const featured = window.DEFAULT_VIDEOS.filter(v => v.featured);
+    const featuredVideo = document.getElementById("featuredVideo");
 
-  if (featured.length > 0) {
-    const v = featured[0];
-    featuredVideo.innerHTML = `
-      <div class="video-card">
-        <div class="thumb">
-          <img src="${v.thumb}" alt="${v.title}">
+    if (featured.length > 0) {
+      const v = featured[0];
+      featuredVideo.innerHTML = `
+        <div class="video-card">
+          <div class="thumb">
+            <img src="${esc(v.thumb)}" alt="${esc(v.title)}">
+          </div>
+          <h3>${esc(v.title)}</h3>
+          <p class="desc">${esc(v.description)}</p>
+          <a href="${esc(v.url)}" target="_blank" class="btn btn-primary">Watch</a>
         </div>
-        <h3>${v.title}</h3>
-        <p class="desc">${v.description}</p>
-        <a href="${v.url}" target="_blank" class="btn btn-primary">Watch</a>
-      </div>
-    `;
-  }
+      `;
+    }
+  });
 </script>
 
 <!-- Featured Sticker Gallery -->
 <script>
+window.contentReady.then(() => {
   const stickerGallery = document.getElementById("featuredStickerGallery");
   const stickers = window.DEFAULT_STICKERS;
+  if (!stickers.length) return;
   let currentSticker = 0;
   let autoRotate;
 
@@ -170,6 +172,7 @@
 
   renderSticker(currentSticker);
   startAutoRotate();
+});
 </script>
 
 </body>

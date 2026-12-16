@@ -59,26 +59,26 @@
 
 <footer class="site-footer" id="footer"></footer>
 
-<script src="js/shared.js"></script>
-<script src="js/data.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/content.js"></script>
 <script src="js/main.js"></script>
 <script src="js/footer.js"></script>
 
 <script>
-  const videoGrid = document.getElementById("videoGrid");
+  window.contentReady.then(() => {
+    const videoGrid = document.getElementById("videoGrid");
 
-  window.DEFAULT_VIDEOS.forEach(v => {
-    videoGrid.innerHTML += `
-      <div class="video-card">
-        <div class="thumb">
-          <img src="${v.thumb}" alt="${v.title}">
+    window.DEFAULT_VIDEOS.forEach(v => {
+      videoGrid.innerHTML += `
+        <div class="video-card">
+          <div class="thumb">
+            <img src="${esc(v.thumb)}" alt="${esc(v.title)}">
+          </div>
+          <h3>${esc(v.title)}</h3>
+          <p class="desc">${esc(v.description)}</p>
+          <a href="${esc(v.url)}" target="_blank" class="btn btn-sm btn-primary">Watch</a>
         </div>
-        <h3>${v.title}</h3>
-        <p class="desc">${v.description}</p>
-        <a href="${v.url}" target="_blank" class="btn btn-sm btn-primary">Watch</a>
-      </div>
-    `;
+      `;
+    });
   });
 </script>
 
