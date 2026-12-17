@@ -13,10 +13,10 @@
       "headingEs": "El Artista Detrás del Diseño",
       "text": "Daxter Design is a creative space built around art, animation, and character design.",
       "textEs": "Daxter Design es un espacio creativo construido alrededor del arte, la animación y el diseño de personajes.",
-      "image": "img/daxterlogo.jpg",
+      "image": "/img/daxterlogo.jpg",
       "imageAlt": "Daxter Design logo",
       "imageSide": "right",
-      "imageSize": "small",
+      "imageSize": "medium",
       "wiggle": true
     }
   ]

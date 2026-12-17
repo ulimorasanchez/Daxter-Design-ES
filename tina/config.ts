@@ -261,7 +261,7 @@ export default defineConfig({
 
   media: {
     tina: {
-      mediaRoot: "img/uploads",
+      mediaRoot: "img",
       publicFolder: ".",
     },
   },
