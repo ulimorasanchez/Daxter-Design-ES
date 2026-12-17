@@ -281,6 +281,9 @@ function detectBrowserLanguage() {
 let currentLang = detectBrowserLanguage();
 
 function applyLanguage(lang) {
+  // Tell the page-section renderer (js/blocks.js) and the Support page to redraw
+  document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+
   const t = window.LANG && window.LANG[lang];
   if (!t) return;
 
@@ -292,16 +295,6 @@ function applyLanguage(lang) {
     document.getElementById("navAbout").textContent = t.navAbout;
     document.getElementById("navContact").textContent = t.navContact;
     document.getElementById("navSupport").textContent = t.navSupport;
-  }
-
-  // HOME
-  if (document.getElementById("heroTitle")) {
-    document.getElementById("heroTitle").textContent = t.heroTitle;
-    document.getElementById("heroSub").textContent = t.heroSub;
-    document.getElementById("watchVideos").textContent = t.watchVideos;
-    document.getElementById("visitShop").textContent = t.visitShop;
-    document.getElementById("featuredVideos").textContent = t.featuredVideos;
-    document.getElementById("featuredStickers").textContent = t.featuredStickers;
   }
 
   // VIDEOS PAGE
@@ -321,14 +314,6 @@ function applyLanguage(lang) {
     document.getElementById("shopAll").textContent = t.shopAll;
   }
 
-  // ABOUT PAGE
-  if (document.getElementById("aboutTitle")) {
-    document.getElementById("aboutTitle").textContent = t.aboutTitle;
-    document.getElementById("aboutBio").textContent = t.aboutBio;
-    document.getElementById("aboutOrigin").textContent = t.aboutOrigin;
-    document.getElementById("aboutOriginDesc").textContent = t.aboutOriginDesc;
-  }
-
   // CONTACT PAGE
   if (document.getElementById("contactTitle")) {
     document.getElementById("contactTitle").textContent = t.contactTitle;
@@ -337,13 +322,6 @@ function applyLanguage(lang) {
     document.getElementById("contactEmailLabel").textContent = t.contactEmailLabel;
     document.getElementById("contactMessageLabel").textContent = t.contactMessageLabel;
     document.getElementById("contactSendBtn").textContent = t.contactSendBtn;
-  }
-
-  // SUPPORT PAGE
-  if (document.getElementById("supportTitle")) {
-    document.getElementById("supportTitle").textContent = t.supportTitle;
-    document.getElementById("supportDesc").textContent = t.supportDesc;
-    document.getElementById("supportChecklist").textContent = t.supportChecklist;
   }
 
   // Update flag + button text

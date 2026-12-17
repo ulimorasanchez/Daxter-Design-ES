@@ -16,13 +16,6 @@ const textFields: [string, string, boolean?][] = [
   ["navContact", "Menu: Contact"],
   ["navSupport", "Menu: Support"],
 
-  ["heroTitle", "Home: Main title", true],
-  ["heroSub", "Home: Subtitle", true],
-  ["watchVideos", "Home: Button (watch videos)"],
-  ["visitShop", "Home: Button (visit shop)"],
-  ["featuredVideos", "Home: Featured videos heading"],
-  ["featuredStickers", "Home: Featured stickers heading"],
-
   ["videosTitle", "Videos page: Title"],
   ["videosDesc", "Videos page: Description", true],
   ["shortsTitle", "Videos page: Shorts heading"],
@@ -32,11 +25,6 @@ const textFields: [string, string, boolean?][] = [
   ["shopDesc", "Shop page: Description", true],
   ["shopAll", "Shop page: All stickers heading"],
 
-  ["aboutTitle", "About page: Title"],
-  ["aboutBio", "About page: Subtitle", true],
-  ["aboutOrigin", "About page: Section heading"],
-  ["aboutOriginDesc", "About page: Section text", true],
-
   ["contactTitle", "Contact page: Title"],
   ["contactDesc", "Contact page: Description", true],
   ["contactNameLabel", "Contact page: Name label"],
@@ -44,9 +32,6 @@ const textFields: [string, string, boolean?][] = [
   ["contactMessageLabel", "Contact page: Message label"],
   ["contactSendBtn", "Contact page: Send button"],
 
-  ["supportTitle", "Support page: Title"],
-  ["supportDesc", "Support page: Description", true],
-  ["supportChecklist", "Support page: Checklist heading"],
 ];
 
 const textObject = (name: string, label: string) => ({
@@ -59,6 +44,207 @@ const textObject = (name: string, label: string) => ({
     label: fieldLabel,
     ...(long ? { ui: { component: "textarea" } } : {}),
   })),
+});
+
+/* ---------- Helpers for page sections ----------
+   Every text has an English field and a Spanish field.
+   If the Spanish one is empty, the site shows the English text. */
+const en = (name: string, label: string, long = false) => ({
+  type: "string" as const,
+  name,
+  label: `${label} (English)`,
+  ...(long ? { ui: { component: "textarea" } } : {}),
+});
+const es = (name: string, label: string, long = false) => ({
+  type: "string" as const,
+  name: `${name}Es`,
+  label: `${label} (Español)`,
+  ...(long ? { ui: { component: "textarea" } } : {}),
+});
+const both = (name: string, label: string, long = false) => [
+  en(name, label, long),
+  es(name, label, long),
+];
+
+const picture = (name = "image", label = "Picture") => ({
+  type: "image" as const,
+  name,
+  label,
+});
+const pictureAlt = {
+  type: "string" as const,
+  name: "imageAlt",
+  label: "Picture description (for accessibility, optional)",
+};
+
+const sizeOptions = [
+  { value: "small", label: "Small (icon)" },
+  { value: "medium", label: "Medium" },
+  { value: "large", label: "Large" },
+];
+
+/* The sections he can add, remove and drag into any order */
+const sectionTemplates = [
+  {
+    name: "hero",
+    label: "Big banner (title, text, buttons, picture)",
+    ui: {
+      itemProps: (item: Record<string, any>) => ({
+        label: `Big banner: ${item?.title || ""}`,
+      }),
+    },
+    fields: [
+      ...both("title", "Title"),
+      ...both("subtitle", "Text under the title", true),
+      picture("image", "Picture on the right"),
+      pictureAlt,
+      ...both("button1Text", "Button 1 text"),
+      { type: "string" as const, name: "button1Link", label: "Button 1 link (example: videos.html or https://...)" },
+      ...both("button2Text", "Button 2 text"),
+      { type: "string" as const, name: "button2Link", label: "Button 2 link" },
+    ],
+  },
+  {
+    name: "pageTitle",
+    label: "Page title (centered title and text)",
+    ui: {
+      itemProps: (item: Record<string, any>) => ({
+        label: `Page title: ${item?.title || ""}`,
+      }),
+    },
+    fields: [...both("title", "Title"), ...both("subtitle", "Text under the title", true)],
+  },
+  {
+    name: "textImage",
+    label: "Text with a picture next to it",
+    ui: {
+      defaultItem: { imageSide: "right", imageSize: "medium", wiggle: false },
+      itemProps: (item: Record<string, any>) => ({
+        label: `Text + picture: ${item?.heading || ""}`,
+      }),
+    },
+    fields: [
+      ...both("heading", "Heading"),
+      ...both("text", "Text (leave a blank line between paragraphs)", true),
+      picture(),
+      pictureAlt,
+      {
+        type: "string" as const,
+        name: "imageSide",
+        label: "Where does the picture go?",
+        options: [
+          { value: "right", label: "Right of the text" },
+          { value: "left", label: "Left of the text" },
+        ],
+      },
+      { type: "string" as const, name: "imageSize", label: "Picture size", options: sizeOptions },
+      { type: "boolean" as const, name: "wiggle", label: "Gentle wiggle animation on the picture" },
+    ],
+  },
+  {
+    name: "text",
+    label: "Text only (heading and paragraphs)",
+    ui: {
+      defaultItem: { align: "left" },
+      itemProps: (item: Record<string, any>) => ({
+        label: `Text: ${item?.heading || ""}`,
+      }),
+    },
+    fields: [
+      ...both("heading", "Heading"),
+      ...both("text", "Text (leave a blank line between paragraphs)", true),
+      {
+        type: "string" as const,
+        name: "align",
+        label: "Alignment",
+        options: [
+          { value: "left", label: "Left" },
+          { value: "center", label: "Centered" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "image",
+    label: "Picture only",
+    ui: {
+      defaultItem: { size: "large" },
+      itemProps: (item: Record<string, any>) => ({
+        label: `Picture: ${item?.caption || item?.image || ""}`,
+      }),
+    },
+    fields: [
+      picture(),
+      pictureAlt,
+      ...both("caption", "Caption (optional)"),
+      { type: "string" as const, name: "size", label: "Picture size", options: sizeOptions },
+    ],
+  },
+  {
+    name: "button",
+    label: "Button with a link",
+    ui: {
+      defaultItem: { style: "primary" },
+      itemProps: (item: Record<string, any>) => ({
+        label: `Button: ${item?.text || ""}`,
+      }),
+    },
+    fields: [
+      ...both("text", "Button text"),
+      { type: "string" as const, name: "link", label: "Link (example: shop.html or https://...)" },
+      {
+        type: "string" as const,
+        name: "style",
+        label: "Look",
+        options: [
+          { value: "primary", label: "Solid purple" },
+          { value: "ghost", label: "Outline" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "featuredVideos",
+    label: "Featured videos (from the Videos list)",
+    ui: {
+      defaultItem: { count: 1 },
+      itemProps: (item: Record<string, any>) => ({
+        label: `Featured videos: ${item?.heading || ""}`,
+      }),
+    },
+    fields: [
+      ...both("heading", "Heading"),
+      { type: "number" as const, name: "count", label: "How many featured videos to show" },
+    ],
+  },
+  {
+    name: "featuredStickers",
+    label: "Featured stickers slideshow (from the Stickers list)",
+    ui: {
+      itemProps: (item: Record<string, any>) => ({
+        label: `Sticker slideshow: ${item?.heading || ""}`,
+      }),
+    },
+    fields: [...both("heading", "Heading")],
+  },
+];
+
+const pageCollection = (name: string, label: string) => ({
+  name,
+  label,
+  path: "content",
+  format: "json" as const,
+  match: { include: name },
+  ui: { allowedActions: { create: false, delete: false } },
+  fields: [
+    {
+      type: "object" as const,
+      name: "blocks",
+      label: "Page sections (drag to change the order, use Add to put in a new one)",
+      list: true,
+      templates: sectionTemplates,
+    },
+  ],
 });
 
 export default defineConfig({
@@ -82,6 +268,33 @@ export default defineConfig({
 
   schema: {
     collections: [
+      /* ------------------------ HOME + ABOUT ------------------------ */
+      pageCollection("home", "Home page"),
+      pageCollection("about", "About page"),
+
+      /* ----------------------- SUPPORT PAGE ----------------------- */
+      {
+        name: "support",
+        label: "Support page",
+        path: "content",
+        format: "json",
+        match: { include: "support" },
+        ui: { allowedActions: { create: false, delete: false } },
+        fields: [
+          ...both("title", "Page title"),
+          ...both("subtitle", "Text under the title", true),
+          ...both("kofiHeading", "Ko-fi box: Heading"),
+          ...both("kofiText", "Ko-fi box: Text", true),
+          ...both("kofiButton", "Ko-fi box: Button text"),
+          { type: "string", name: "kofiUrl", label: "Ko-fi box: Button link" },
+          ...both("checklistHeading", "Checklist: Heading"),
+          ...both("fundsIntro", "Checklist: Intro text", true),
+          { type: "string", name: "fundsList", label: "Checklist items (English)", list: true },
+          { type: "string", name: "fundsListEs", label: "Checklist items (Español)", list: true },
+          ...both("fundsClosing", "Checklist: Closing text", true),
+        ],
+      },
+
       /* ------------------------- VIDEOS ------------------------- */
       {
         name: "videos",
@@ -160,7 +373,7 @@ export default defineConfig({
       /* ------------------------ PAGE TEXT ------------------------ */
       {
         name: "text",
-        label: "Page text",
+        label: "Menu, Videos, Shop and Contact text",
         path: "content",
         format: "json",
         match: { include: "text" },
@@ -174,7 +387,7 @@ export default defineConfig({
       /* ------------------- FOOTER, CONTACT, SUPPORT ------------------- */
       {
         name: "site",
-        label: "Links, footer and support",
+        label: "Social links, footer and contact email",
         path: "content",
         format: "json",
         match: { include: "site" },
@@ -218,40 +431,6 @@ export default defineConfig({
               },
               { type: "string", name: "copyright", label: "Copyright line" },
               { type: "string", name: "tagline", label: "Small message at the bottom" },
-            ],
-          },
-          {
-            type: "object",
-            name: "support",
-            label: "Support page",
-            fields: [
-              { type: "string", name: "kofiHeading", label: "Ko-fi box: Heading" },
-              {
-                type: "string",
-                name: "kofiText",
-                label: "Ko-fi box: Text",
-                ui: { component: "textarea" },
-              },
-              { type: "string", name: "kofiButton", label: "Ko-fi box: Button text" },
-              { type: "string", name: "kofiUrl", label: "Ko-fi box: Button link" },
-              {
-                type: "string",
-                name: "fundsIntro",
-                label: "Checklist: Intro text",
-                ui: { component: "textarea" },
-              },
-              {
-                type: "string",
-                name: "fundsList",
-                label: "Checklist items",
-                list: true,
-              },
-              {
-                type: "string",
-                name: "fundsClosing",
-                label: "Checklist: Closing text",
-                ui: { component: "textarea" },
-              },
             ],
           },
         ],

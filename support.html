@@ -80,27 +80,37 @@
 <footer class="site-footer" id="footer"></footer>
 
 <script src="js/content.js"></script>
+
+<script>
+  function renderSupport(lang) {
+    const s = (window.PAGES && window.PAGES.support) || {};
+    const p = (key) => pick(s, key, lang);
+    const setText = (id, value) => { if (value) document.getElementById(id).textContent = value; };
+
+    setText("supportTitle", p("title"));
+    setText("supportDesc", p("subtitle"));
+    setText("kofiHeading", p("kofiHeading"));
+    setText("kofiText", p("kofiText"));
+    setText("kofiButton", p("kofiButton"));
+    if (s.kofiUrl) document.getElementById("kofiButton").href = s.kofiUrl;
+    setText("supportChecklist", p("checklistHeading"));
+    setText("fundsIntro", p("fundsIntro"));
+    setText("fundsClosing", p("fundsClosing"));
+
+    // Spanish list falls back to the English list when it is empty
+    const list = (lang === "es" && Array.isArray(s.fundsListEs) && s.fundsListEs.length)
+      ? s.fundsListEs : (s.fundsList || []);
+    if (list.length) {
+      document.getElementById("fundsList").innerHTML =
+        list.map(item => `<li>${esc(item)}</li>`).join("");
+    }
+  }
+  document.addEventListener("langchange", (e) => renderSupport(e.detail.lang));
+</script>
+
 <script src="js/main.js"></script>
 <script src="js/footer.js"></script>
 
-<script>
-  window.contentReady.then(() => {
-    const s = (window.SITE && window.SITE.support) || {};
-    const setText = (id, value) => { if (value) document.getElementById(id).textContent = value; };
-
-    setText("kofiHeading", s.kofiHeading);
-    setText("kofiText", s.kofiText);
-    setText("kofiButton", s.kofiButton);
-    if (s.kofiUrl) document.getElementById("kofiButton").href = s.kofiUrl;
-    setText("fundsIntro", s.fundsIntro);
-    setText("fundsClosing", s.fundsClosing);
-
-    if (Array.isArray(s.fundsList) && s.fundsList.length) {
-      document.getElementById("fundsList").innerHTML =
-        s.fundsList.map(item => `<li>${esc(item)}</li>`).join("");
-    }
-  });
-</script>
 
 </body>
 </html>

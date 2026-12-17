@@ -26,6 +26,18 @@ function loadJSON(name) {
   });
 }
 
+/* pick(obj, "title", "es") returns obj.titleEs when the site is in Spanish
+   and that field is filled in, otherwise the English obj.title */
+window.pick = function (obj, key, lang) {
+  if (!obj) return "";
+  if (lang === "es") {
+    var es = obj[key + "Es"];
+    if (es != null && String(es).trim() !== "") return es;
+  }
+  return obj[key] == null ? "" : obj[key];
+};
+
+window.PAGES = {};
 window.DEFAULT_VIDEOS = [];
 window.DEFAULT_STICKERS = [];
 window.LANG = null;
@@ -35,7 +47,10 @@ window.contentReady = Promise.all([
   loadJSON("videos"),
   loadJSON("stickers"),
   loadJSON("text"),
-  loadJSON("site")
+  loadJSON("site"),
+  loadJSON("home"),
+  loadJSON("about"),
+  loadJSON("support")
 ]).then(function (res) {
   var videos = res[0].videos || [];
   var stickers = res[1].stickers || [];
@@ -57,6 +72,7 @@ window.contentReady = Promise.all([
 
   window.LANG = res[2];
   window.SITE = res[3] || {};
+  window.PAGES = { home: res[4] || {}, about: res[5] || {}, support: res[6] || {} };
 }).catch(function (err) {
   console.error("[content] " + err.message);
 });

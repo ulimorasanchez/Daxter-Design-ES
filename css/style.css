@@ -717,3 +717,21 @@ body {
   }
 }
 
+
+/* ===========================================================
+   PAGE SECTIONS (added for the TinaCMS editor)
+=========================================================== */
+.hero-photo { max-width: 100%; height: auto; }
+
+.block-img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+.block-img-md { width: 280px; }
+.block-img-lg { width: 520px; }
+
+@media (max-width: 768px) {
+  .block-split { grid-template-columns: 1fr; }
+}

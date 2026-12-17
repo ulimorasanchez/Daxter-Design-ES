@@ -1,0 +1,23 @@
+{
+  "blocks": [
+    {
+      "_template": "pageTitle",
+      "title": "About Daxter Design",
+      "titleEs": "Sobre Daxter Design",
+      "subtitle": "Art, animation, stickers, and creative chaos — all crafted with passion.",
+      "subtitleEs": "Arte, animación, stickers y caos creativo — todo hecho con pasión."
+    },
+    {
+      "_template": "textImage",
+      "heading": "The Artist Behind the Design",
+      "headingEs": "El Artista Detrás del Diseño",
+      "text": "Daxter Design is a creative space built around art, animation, and character design.",
+      "textEs": "Daxter Design es un espacio creativo construido alrededor del arte, la animación y el diseño de personajes.",
+      "image": "img/daxterlogo.jpg",
+      "imageAlt": "Daxter Design logo",
+      "imageSide": "right",
+      "imageSize": "small",
+      "wiggle": true
+    }
+  ]
+}
