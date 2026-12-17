@@ -2,14 +2,34 @@
 
 ## What the client can edit
 
-Go to `https://YOUR-SITE.com/admin/index.html` and log in. There are four sections:
+Go to `https://YOUR-SITE.com/admin/index.html` and log in. The left menu has:
 
-1. Videos: add, remove, reorder and edit videos (title, description, link, thumbnail, featured).
-2. Stickers: add, remove, reorder and edit stickers (name, photo, Etsy link).
-3. Page text: every heading, button and paragraph, in English and Spanish.
-4. Links, footer and support: social links, contact form email, copyright line, Ko-fi box and the support checklist.
+1. Home page: a list of sections. Drag to change the order, use Add to put in a new one, or remove one.
+2. About page: same idea as Home.
+3. Support page: title, text under the title, Ko-fi box and the checklist, all in one form.
+4. Videos and Stickers: add, remove, reorder and edit.
+5. Menu, Videos, Shop and Contact text: the menu names and the other page headings.
+6. Social links, footer and contact email.
+
+Every text has an English box and a Spanish box. If the Spanish box is empty, the English text is shown.
 
 When he hits Save, Tina commits the change to GitHub and Vercel rebuilds the site (about 1 minute).
+
+### Section types for Home and About
+- Big banner: title, text, two buttons and a picture
+- Page title: centered title and text
+- Text with a picture next to it (picture left or right, three sizes, optional wiggle)
+- Text only
+- Picture only (with optional caption)
+- Button with a link
+- Featured videos (uses videos marked "featured")
+- Featured stickers slideshow (uses the Stickers list)
+
+### Moving the featured stickers to the top of Home
+Home page > drag the "Sticker slideshow" row above the others > Save.
+
+### Adding a new text box on Home
+Home page > Add > Text only > fill in the heading and text > drag it where he wants it > Save.
 
 ### Adding a video
 Videos > open the list > Add. Paste the YouTube link. If the thumbnail is left empty, the YouTube thumbnail is used automatically.
@@ -37,15 +57,13 @@ cp .env.example .env     # then fill in the two values
 npm run dev              # site at http://localhost:3000, admin at http://localhost:3000/admin/index.html
 ```
 
-## Files changed
+## Files in this version
 
-- Added: `content/` (videos.json, stickers.json, text.json, site.json), `js/content.js`, `tina/config.ts`, `tina/tina-lock.json`, `package.json`, `package-lock.json`, `vercel.json`, `scripts/build.js`, `.gitignore`, `.env.example`
-- Replaced: `js/data.js` and `js/lang.js` (their content now lives in `content/`). Delete both from the repo.
-- Edited: all six HTML pages (they read from `content/` now), `js/main.js`, `js/footer.js`
-- Design, layout and CSS are untouched.
+- New: `js/blocks.js`, `content/home.json`, `content/about.json`, `content/support.json`
+- Edited: `index.html`, `about.html`, `support.html`, `js/content.js`, `js/main.js`, `css/style.css`, `content/text.json`, `content/site.json`, `tina/config.ts`, `tina/tina-lock.json`
+- Design, layout and CSS of the existing pages are unchanged. A few CSS classes were added at the end of `css/style.css` for new pictures.
 
 ## Notes
 
 - Changing the contact email: FormSubmit sends a one time confirmation email to the new address. It must be confirmed once.
-- The Support page text (Ko-fi box and checklist) is single language, same as before. Everything under "Page text" has English and Spanish.
 - The missing `js/shared.js` script tag was removed (that file never existed).
