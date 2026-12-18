@@ -15,13 +15,27 @@ Every text has an English box and a Spanish box. If the Spanish box is empty, th
 
 When he hits Save, Tina commits the change to GitHub and Vercel rebuilds the site (about 1 minute).
 
+### Shorts (Instagram, TikTok, YouTube Shorts)
+Shorts menu > Add > paste the link. That is all.
+- Instagram and TikTok links play right on the Videos page.
+- YouTube Shorts links get their picture automatically.
+- If he adds a Cover picture, the short shows as a picture with a play button that opens the link. Use this if an Instagram embed ever looks cut off or does not load.
+- The Shorts area on the Videos page stays hidden until he adds the first one.
+
+### Night mode
+Every page has a moon button in the top bar. Visitors tap it to switch between the light and the black night mode, and the site remembers their choice.
+
+### The character on the purple banners
+Social links, footer and contact email > Character picture. Use a PNG or WebP with a transparent background so it pops out of the banner. Home and About banners can also use their own picture.
+
 ### Section types for Home and About
-- Big banner: title, text, two buttons and a picture
-- Page title: centered title and text
+- Big banner: title, text, two buttons and the character
+- Page title: purple banner with a title and text
 - Text with a picture next to it (picture left or right, three sizes, optional wiggle)
 - Text only
 - Picture only (with optional caption)
 - Button with a link
+- Stickers and videos side by side: small rotating stickers next to the featured video (the default on Home)
 - Featured videos (uses videos marked "featured")
 - Featured stickers slideshow (uses the Stickers list)
 
@@ -59,9 +73,8 @@ npm run dev              # site at http://localhost:3000, admin at http://localh
 
 ## Files in this version
 
-- New: `js/blocks.js`, `content/home.json`, `content/about.json`, `content/support.json`
-- Edited: `index.html`, `about.html`, `support.html`, `js/content.js`, `js/main.js`, `css/style.css`, `content/text.json`, `content/site.json`, `tina/config.ts`, `tina/tina-lock.json`
-- Design, layout and CSS of the existing pages are unchanged. A few CSS classes were added at the end of `css/style.css` for new pictures.
+- New: `content/shorts.json`, `img/daxter-character.webp`, `img/daxter-watermark.png`
+- Edited: `css/style.css` (new look and night mode), `js/blocks.js`, `js/content.js`, `js/main.js`, all six HTML pages (night mode script in the head), `content/home.json`, `content/site.json`, `tina/config.ts`, `tina/tina-lock.json`
 
 ## Notes
 

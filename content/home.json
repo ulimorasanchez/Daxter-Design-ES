@@ -5,8 +5,8 @@
       "titleEs": "Arte, animación y stickers de Daxter Design.",
       "subtitle": "Animated stories and sticker everything in one place.",
       "subtitleEs": "Historias animadas y stickers todo en un solo lugar.",
-      "image": "/img/waving.gif",
-      "imageAlt": "Daxter Design waving",
+      "image": "/img/daxter-character.webp",
+      "imageAlt": "Daxter Design character waving",
       "button1Text": "Watch videos",
       "button1TextEs": "Ver videos",
       "button1Link": "videos.html",
@@ -16,15 +16,18 @@
       "_template": "hero"
     },
     {
-      "heading": "Featured Videos",
-      "headingEs": "Videos Destacados",
-      "count": 1,
-      "_template": "featuredVideos"
-    },
-    {
-      "heading": "Featured Stickers",
-      "headingEs": "Stickers Destacados",
-      "_template": "featuredStickers"
+      "_template": "stickersVideos",
+      "stickersHeading": "Featured Stickers",
+      "stickersHeadingEs": "Stickers Destacados",
+      "videosHeading": "Featured Videos",
+      "videosHeadingEs": "Videos Destacados",
+      "perView": 6,
+      "seconds": 5,
+      "videoCount": 1,
+      "stickersMore": "View all stickers",
+      "stickersMoreEs": "Ver todos los stickers",
+      "videosMore": "View all videos",
+      "videosMoreEs": "Ver todos los videos"
     }
   ]
 }

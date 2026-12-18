@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daxter Design — Videos</title>
+  <script>try{var t=localStorage.getItem("siteTheme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -49,10 +50,15 @@
     <div class="container grid-4" id="videoGrid"></div>
   </section>
 
-  <!-- SHORTS SECTION -->
-  <section class="page-hero">
-    <h1 id="shortsTitle">Shorts</h1>
-    <p id="shortsDesc">Short animations and creative projects from Daxter Design.</p>
+  <!-- SHORTS SECTION (filled from content/shorts.json; hidden when empty) -->
+  <section id="shortsSection" style="display:none">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="shortsTitle">Shorts</h2>
+        <p id="shortsDesc">Short animations and creative projects from Daxter Design.</p>
+      </div>
+      <div class="shorts-grid" id="shortsGrid"></div>
+    </div>
   </section>
 
 </main>
@@ -79,6 +85,24 @@
         </div>
       `;
     });
+
+    /* SHORTS: Instagram / TikTok links are embedded, a picture can be uploaded instead */
+    const shorts = window.SHORTS || [];
+    if (shorts.length) {
+      document.getElementById("shortsSection").style.display = "";
+      document.getElementById("shortsGrid").innerHTML = shorts.map(sh => {
+        const label = sh.platform ? "Watch on " + sh.platform : "Watch";
+        let frame;
+        if (sh.thumb) {
+          frame = `<a class="short-frame" href="${esc(sh.url)}" target="_blank" rel="noopener"><img src="${esc(sh.thumb)}" alt="${esc(sh.title)}" loading="lazy"><span class="short-play"></span></a>`;
+        } else if (sh.embed) {
+          frame = `<div class="short-frame short-embed"><iframe src="${esc(sh.embed)}" loading="lazy" scrolling="no" allowtransparency="true" allowfullscreen title="${esc(sh.title || sh.platform)}"></iframe></div>`;
+        } else {
+          frame = `<a class="short-frame" href="${esc(sh.url)}" target="_blank" rel="noopener"><span class="short-placeholder">${esc(sh.title || "Short")}</span><span class="short-play"></span></a>`;
+        }
+        return `<div class="short-card">${frame}${sh.title ? `<h3>${esc(sh.title)}</h3>` : ""}<a href="${esc(sh.url)}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">${esc(label)}</a></div>`;
+      }).join("");
+    }
   });
 </script>
 

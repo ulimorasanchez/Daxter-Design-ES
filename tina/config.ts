@@ -86,6 +86,25 @@ const sizeOptions = [
 /* The sections he can add, remove and drag into any order */
 const sectionTemplates = [
   {
+    name: "stickersVideos",
+    label: "Stickers and videos side by side (rotating)",
+    ui: {
+      defaultItem: { perView: 6, seconds: 5, videoCount: 1 },
+      itemProps: (item: Record<string, any>) => ({
+        label: `Stickers + videos: ${item?.stickersHeading || ""}`,
+      }),
+    },
+    fields: [
+      ...both("stickersHeading", "Stickers heading"),
+      ...both("videosHeading", "Videos heading"),
+      { type: "number" as const, name: "perView", label: "How many small stickers to show at once (6 or 8 look best)" },
+      { type: "number" as const, name: "seconds", label: "Seconds before the stickers change" },
+      { type: "number" as const, name: "videoCount", label: "How many featured videos to show" },
+      ...both("stickersMore", "Button under the stickers (leave empty for no button)"),
+      ...both("videosMore", "Button under the videos (leave empty for no button)"),
+    ],
+  },
+  {
     name: "hero",
     label: "Big banner (title, text, buttons, picture)",
     ui: {
@@ -96,7 +115,7 @@ const sectionTemplates = [
     fields: [
       ...both("title", "Title"),
       ...both("subtitle", "Text under the title", true),
-      picture("image", "Picture on the right"),
+      picture("image", "Character picture on the banner (empty = the site character)"),
       pictureAlt,
       ...both("button1Text", "Button 1 text"),
       { type: "string" as const, name: "button1Link", label: "Button 1 link (example: videos.html or https://...)" },
@@ -112,7 +131,12 @@ const sectionTemplates = [
         label: `Page title: ${item?.title || ""}`,
       }),
     },
-    fields: [...both("title", "Title"), ...both("subtitle", "Text under the title", true)],
+    fields: [
+      ...both("title", "Title"),
+      ...both("subtitle", "Text under the title", true),
+      picture("image", "Character picture on the banner (empty = the site character)"),
+      pictureAlt,
+    ],
   },
   {
     name: "textImage",
@@ -342,6 +366,42 @@ export default defineConfig({
         ],
       },
 
+      /* ------------------------- SHORTS ------------------------- */
+      {
+        name: "shorts",
+        label: "Shorts (Instagram, TikTok, YouTube Shorts)",
+        path: "content",
+        format: "json",
+        match: { include: "shorts" },
+        ui: { allowedActions: { create: false, delete: false } },
+        fields: [
+          {
+            type: "object",
+            name: "shorts",
+            label: "Shorts (drag to change the order, Add to put in a new one)",
+            list: true,
+            ui: {
+              itemProps: (item: Record<string, any>) => ({
+                label: item?.title || item?.url || "New short",
+              }),
+            },
+            fields: [
+              {
+                type: "string",
+                name: "url",
+                label: "Link (paste the Instagram, TikTok or YouTube Shorts link)",
+              },
+              { type: "string", name: "title", label: "Title (optional)" },
+              {
+                type: "image",
+                name: "thumb",
+                label: "Cover picture (optional). If you add one, the short shows as a picture with a play button. If empty, Instagram and TikTok play right on the page.",
+              },
+            ],
+          },
+        ],
+      },
+
       /* ------------------------ STICKERS ------------------------ */
       {
         name: "stickers",
@@ -393,6 +453,11 @@ export default defineConfig({
         match: { include: "site" },
         ui: { allowedActions: { create: false, delete: false } },
         fields: [
+          {
+            type: "image",
+            name: "characterImage",
+            label: "Character picture on all the purple banners (use a PNG or WebP with a transparent background)",
+          },
           {
             type: "string",
             name: "contactEmail",

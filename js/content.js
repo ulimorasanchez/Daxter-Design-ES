@@ -37,6 +37,26 @@ window.pick = function (obj, key, lang) {
   return obj[key] == null ? "" : obj[key];
 };
 
+/* Turns a short's link into how it should be shown.
+   Instagram / TikTok links are embedded; YouTube Shorts get an automatic
+   thumbnail; anything else becomes a simple card with a button. */
+window.describeShort = function (url) {
+  url = String(url || "").trim();
+  var ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/i);
+  if (ig) {
+    var type = ig[1].toLowerCase() === "reels" ? "reel" : ig[1].toLowerCase();
+    return {
+      platform: "Instagram",
+      embed: "https://www.instagram.com/" + type + "/" + ig[2] + "/embed"
+    };
+  }
+  var tt = url.match(/tiktok\.com\/.*?video\/(\d+)/i);
+  if (tt) return { platform: "TikTok", embed: "https://www.tiktok.com/embed/v2/" + tt[1] };
+  if (/youtu\.?be/i.test(url)) return { platform: "YouTube", thumb: youtubeThumb(url) };
+  return { platform: "" };
+};
+
+window.SHORTS = [];
 window.PAGES = {};
 window.DEFAULT_VIDEOS = [];
 window.DEFAULT_STICKERS = [];
@@ -50,7 +70,8 @@ window.contentReady = Promise.all([
   loadJSON("site"),
   loadJSON("home"),
   loadJSON("about"),
-  loadJSON("support")
+  loadJSON("support"),
+  loadJSON("shorts")
 ]).then(function (res) {
   var videos = res[0].videos || [];
   var stickers = res[1].stickers || [];
@@ -73,6 +94,17 @@ window.contentReady = Promise.all([
   window.LANG = res[2];
   window.SITE = res[3] || {};
   window.PAGES = { home: res[4] || {}, about: res[5] || {}, support: res[6] || {} };
+
+  window.SHORTS = ((res[7] && res[7].shorts) || []).filter(function (s) { return s && s.url; }).map(function (s) {
+    var info = window.describeShort(s.url);
+    return {
+      title: s.title || "",
+      url: s.url,
+      platform: info.platform,
+      embed: info.embed || "",
+      thumb: s.thumb || info.thumb || ""
+    };
+  });
 }).catch(function (err) {
   console.error("[content] " + err.message);
 });

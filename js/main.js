@@ -252,7 +252,54 @@ function confettiBurst(x, y){
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => { initNav(); injectBgBlobs(); });
+/* ---------------- NIGHT MODE ---------------- */
+const THEME_ICONS = {
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>`
+};
+
+function setTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  try { localStorage.setItem("siteTheme", theme); } catch (e) {}
+  const btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.innerHTML = theme === "dark" ? THEME_ICONS.sun : THEME_ICONS.moon;
+    btn.setAttribute("aria-label", theme === "dark" ? "Light mode" : "Night mode");
+    btn.title = theme === "dark" ? "Light mode" : "Night mode";
+  }
+}
+
+function initTheme() {
+  const lang = document.getElementById("langToggle");
+  if (!lang || document.getElementById("themeToggle")) return;
+  const btn = document.createElement("button");
+  btn.id = "themeToggle";
+  btn.type = "button";
+  btn.className = "btn-theme";
+  lang.parentNode.insertBefore(btn, lang);
+  btn.addEventListener("click", () => {
+    const now = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(now);
+  });
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+}
+
+/* The character on the purple banners of the pages that are plain HTML
+   (Videos, Shop, Contact, Support). Home and About draw their own. */
+function addBannerCharacters() {
+  const src = window.SITE && window.SITE.characterImage;
+  if (!src) return;
+  document.querySelectorAll(".page-hero").forEach(el => {
+    if (el.querySelector(".banner-character")) return;
+    const img = document.createElement("img");
+    img.className = "banner-character";
+    img.src = src;
+    img.alt = "";
+    el.appendChild(img);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => { initNav(); initTheme(); injectBgBlobs(); });
 
 /* ---------------- BUTTON LANGUAGE ---------------- */
 
@@ -348,4 +395,7 @@ document.getElementById("langToggle")?.addEventListener("click", () => {
 });
 
 // Apply language on page load (after the content files have loaded)
-(window.contentReady || Promise.resolve()).then(() => applyLanguage(currentLang));
+(window.contentReady || Promise.resolve()).then(() => {
+  addBannerCharacters();
+  applyLanguage(currentLang);
+});
